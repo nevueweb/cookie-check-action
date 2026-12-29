@@ -1,0 +1,40 @@
+name: Cookies before you click
+description: Opens a page in Chrome, clicks nothing, and lists the cookies it sets. Fails the build when there are more than you allow.
+author: Nevue
+branding:
+  icon: check-circle
+  color: blue
+inputs:
+  url:
+    description: The page to open. Several pages go on separate lines.
+    required: true
+  max-cookies:
+    description: How many cookies a page may set before anybody clicks.
+    default: "0"
+  ignore:
+    description: Cookie names that do not count, separated by commas. A star at the end matches what follows, as in "session_*".
+    default: ""
+  wait:
+    description: Seconds to wait after the page has loaded, for scripts that come late. At most 60.
+    default: "8"
+outputs:
+  cookies:
+    description: The highest number of cookies that one of the pages set, without the ignored ones.
+    value: ${{ steps.check.outputs.cookies }}
+  report:
+    description: What was found, as JSON.
+    value: ${{ steps.check.outputs.report }}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: npm ci --omit=dev --no-audit --no-fund --silent
+      working-directory: ${{ github.action_path }}
+    - id: check
+      shell: bash
+      run: node "$GITHUB_ACTION_PATH/check.mjs"
+      env:
+        CHECK_URL: ${{ inputs.url }}
+        CHECK_MAX: ${{ inputs.max-cookies }}
+        CHECK_IGNORE: ${{ inputs.ignore }}
+        CHECK_WAIT: ${{ inputs.wait }}

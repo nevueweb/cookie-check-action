@@ -1,0 +1,21 @@
+{
+  "name": "cookie-check-action",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Lists the cookies a page sets before anybody clicks.",
+  "license": "MIT",
+  "bin": {
+    "cookie-check": "check.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.65.1",
+    "tldts": "^7.6.10"
+  }
+}
